@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Vishesh Mavi's certificates in programming, data analytics, professional learning, participation and artificial intelligence.">
+    <title>Certifications | Vishesh Mavi</title>
+    <link rel="icon" href="assets/icons/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cert-page { min-height: 100vh; padding: 55px 0 90px; }
+        .cert-page-header { margin-bottom: 38px; }
+        .cert-back { display: inline-block; margin-bottom: 28px; color: #79aaff; text-decoration: none; font-weight: 700; }
+        .cert-page-header h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 12px; }
+        .cert-page-header p { color: var(--text-secondary, #aab4c5); line-height: 1.7; }
+        .cert-page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+        .cert-detail-card { padding: 20px; border: 1px solid rgba(148,163,184,.2); border-radius: 17px; background: rgba(255,255,255,.035); }
+        .cert-detail-card img { width: 100%; height: 230px; object-fit: contain; background: #fff; border-radius: 10px; }
+        .cert-detail-card h2 { font-size: 19px; margin: 17px 0 8px; }
+        .cert-detail-card p { color: var(--text-secondary, #aab4c5); font-size: 14px; line-height: 1.7; }
+        .cert-issuer { font-size: 13px !important; font-weight: 700; color: #79aaff !important; }
+        .cert-view-link { display: inline-block; margin-top: 8px; padding: 10px 15px; border-radius: 9px; background: #2563eb; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+        .cert-pdf { display: grid; place-items: center; min-height: 230px; border-radius: 10px; background: linear-gradient(135deg,#172b4d,#2456a6); color: white; font-size: 38px; font-weight: 800; }
+        @media(max-width:650px) { .cert-page-grid { grid-template-columns: 1fr; } .cert-detail-card img,.cert-pdf { height: 190px; min-height: 190px; } }
+    
+/* ACTUAL PDF CERTIFICATE PREVIEWS */
+.cert-pdf-frame {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .cert-pdf-frame {
+        height: 280px;
+    }
+}
+</style>
+</head>
+<body>
+    <main class="cert-page">
+        <div class="container">
+            <a class="cert-back" href="index.html#certifications">← Back to Portfolio</a>
+            <header class="cert-page-header">
+                <span class="section-label">LEARNING & DEVELOPMENT</span>
+                <h1 id="categoryTitle">My Certifications</h1>
+                <p id="categoryDescription">Explore certificates, learning experiences and achievements.</p>
+            </header>
+            <div class="cert-page-grid" id="certificateList"></div>
+        </div>
+    </main>
+
+    <script>
+    const certificateCategories = {
+        programming: {
+            title: "Programming & Development",
+            description: "Certificates related to programming fundamentals, Python and software development.",
+            items: [
+                ["HTML & CSS", "NASSCOM / ThinkQbator", "Certificate documenting HTML and CSS learning.", "assets/certificates/my-bharat-html-css.jpeg"],
+
+                ["C Programming Basics", "Simplilearn SkillUp", "C programming fundamentals and the basics of writing structured programs.", "assets/certificates/c-programming.jpeg"],
+                ["Introduction to Python", "Certificate image", "An introduction to Python programming concepts and basic coding.", "assets/certificates/python.jpeg"],
+                ["Python Libraries", "Certificate image", "Learning about Python libraries and how they support programming tasks.", "assets/certificates/python-libraries.jpeg"],
+                ["Python Quiz", "Certificate image", "A quiz-based assessment of Python knowledge.", "assets/certificates/python-quiz.png"],
+                ["C++ Certificate", "Certificate PDF", "A certificate documenting C++ learning. Refer to the original document for its exact course details.", "assets/certificates/cpp.pdf"]
+            ]
+        },
+        analytics: {
+            title: "Data Analytics & Visualization",
+            description: "Explore learning related to data analysis, Python and data science.",
+            items: [
+                ["Data Analysis using Python", "Samatrix.io", "Covers data analysis using Python. Open the certificate for the exact course details.", "assets/certificates/data-analysis-using-python.jpeg"],
+                ["Data Science & Analytics", "HP LIFE", "Introduces data science and analytics concepts and their practical relevance.", "assets/certificates/data-science-and-analysis.jpeg"],
+                ["Deloitte Completion Certificate", "Deloitte", "Deloitte completion certificate. Open the PDF for the exact programme and completion details.", "assets/certificates/deloitte-completion-certificate.pdf"],
+            ]
+        },
+        professional: {
+            title: "Professional Learning",
+            description: "Academic recognition and certificates documenting your learning achievements.",
+            items: [
+                ["The Joy of Computing using Python", "NPTEL – IIT Madras | Elite + Silver | 76%", "A course focused on computational thinking and problem-solving through Python. The certificate records an Elite + Silver result and 76%.", "assets/certificates/the-joy-of-computing-using-python.pdf"],
+                ["Best Computer Technology", "Certificate of Completion", "A certificate recognising computer technology learning or achievement. See the original certificate for details.", "assets/certificates/best-computer-technology.jpeg"],
+                ["Introduction To Internet Of Things", "IIT Kharagpur", "Certificate for Introduction To Internet Of Things.", "assets/certificates/Introduction%20To%20Internet%20Of%20Things.pdf"]
+            ]
+        },
+        participation: {
+            title: "Participation & Activities",
+            description: "Certificates documenting participation in activities and competitions.",
+            items: [
+                ["NISM Certificate – 2025", "Certificate image", "A participation certificate. Refer to the original document for the event details.", "assets/certificates/nism-2025.jpeg"],
+                ["NISM Certificate – 2026", "Certificate image", "A participation certificate. Refer to the original document for the event details.", "assets/certificates/nism-2026.jpeg"],
+                ["Ad Making Competition", "IIMT University", "A certificate related to participation or achievement in an advertising competition.", "assets/certificates/ad-making-competition.jpeg"],
+                ["Sudoku Competition", "Certificate image", "A certificate related to participation in a Sudoku competition.", "assets/certificates/sudoku.jpeg"]
+            ]
+        },
+        ai: {
+            title: "Artificial Intelligence",
+            description: "Explore certificates related to artificial intelligence, AI awareness and emerging AI tools.",
+            items: [
+                ["AI for Beginners", "HP LIFE", "Introduces artificial intelligence concepts, common applications and how AI can be used in everyday contexts.", "assets/certificates/ai-for-beginners.jpeg"],
+                ["YUVA AI for All", "IndiaAI / NASSCOM", "An introductory AI learning programme designed to build awareness of artificial intelligence and its applications.", "assets/certificates/yuva-ai-for-all.pdf"],
+                ["ChatGPT for Everyone", "GUVI / HCL", "Introduces ChatGPT and practical ways to use generative AI for everyday tasks and productivity.", "assets/certificates/chatgpt.jpeg"],
+                ["Salesforce AI", "Certificate image", "A certificate related to Salesforce and artificial intelligence. Refer to the original certificate for its exact topic.", "assets/certificates/salesforce-ai.jpeg"],
+                ["AI Kitech", "Certificate PDF", "An AI-related certificate. Open the original PDF for the exact programme and issuing details.", "assets/certificates/ai-kitech.pdf"],
+                ["Introduction to Machine Learning", "Kaggle", "Introductory learning certificate covering machine learning concepts.", "assets/certificates/kaggle-intro-to-machine-learning.jpeg"],
+            ]
+        },
+        mybharat: {
+            title: "My Bharat",
+            description: "Certificates and registration documents associated with My Bharat.",
+            items: [
+                ["My Bharat Certificate 1", "My Bharat", "Open the original certificate image for the exact programme and details.", "assets/certificates/my-bharat-certificate-1.jpeg"],
+                ["My Bharat Certificate 2", "My Bharat", "Open the original certificate image for the exact programme and details.", "assets/certificates/my-bharat-certificate-2.jpeg"],
+                ["My Bharat Registration Certificate", "My Bharat", "Registration document. Open the original PDF for its details.", "assets/certificates/my-bharat-registration.pdf"]
+            ]
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("category") || "ai";
+    const category = certificateCategories[key] || certificateCategories.ai;
+
+    document.title = category.title + " | Vishesh Mavi";
+    document.getElementById("categoryTitle").textContent = category.title;
+    document.getElementById("categoryDescription").textContent = category.description;
+
+    const list = document.getElementById("certificateList");
+
+    category.items.forEach(([name, issuer, explanation, file]) => {
+        const card = document.createElement("article");
+        card.className = "cert-detail-card";
+
+        const isPdf = file.toLowerCase().endsWith(".pdf");
+        const preview = isPdf
+            ? '<iframe class="cert-pdf-frame" src="' + file + '#toolbar=0&navpanes=0&view=FitH" title="' + name.replace(/"/g, "&quot;") + '" loading="lazy"></iframe>'
+            : '<img src="' + file + '" alt="' + name.replace(/"/g, "&quot;") + '">';
+
+        card.innerHTML = preview +
+            '<h2></h2><p class="cert-issuer"></p><p class="cert-explanation"></p>' +
+            '<a class="cert-view-link" target="_blank" rel="noopener" href="' + file + '">View Certificate ↗</a>';
+
+        card.querySelector("h2").textContent = name;
+        card.querySelector(".cert-issuer").textContent = issuer;
+        card.querySelector(".cert-explanation").textContent = explanation;
+        list.appendChild(card);
+    });
+    </script>
+</body>
+</html>
+
