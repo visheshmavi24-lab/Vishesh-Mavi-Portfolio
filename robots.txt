@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://visheshmavi24-lab.github.io/Vishesh-Mavi-Portfolio/sitemap.xml
